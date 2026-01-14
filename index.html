@@ -1,0 +1,467 @@
+<!-- 
+  GASの「コード.gs」には以下の関数を貼り付けてください：
+  
+  function doGet() {
+    return HtmlService.createHtmlOutputFromFile('index')
+        .setTitle('CAFE NATIVE')
+        .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+  }
+-->
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAFE NATIVE - Minimalist Style</title>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    /* --- 基本設定 --- */
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap');
+    
+    :root {
+      --primary-red: #ee0000;
+      --text-black: #111111;
+      --text-gray: #666666;
+      --bg-light: #f4f4f4;
+      --border-color: #eeeeee;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--text-black);
+      line-height: 1.6;
+      background-color: #fff;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* --- ユーティリティバー --- */
+    .top-bar {
+      background-color: var(--bg-light);
+      font-size: 11px;
+      padding: 5px 20px;
+      text-align: right;
+    }
+
+    .top-bar a {
+      margin-left: 15px;
+      color: var(--text-gray);
+    }
+
+    /* --- ヘッダー --- */
+    header {
+      border-bottom: 1px solid var(--border-color);
+      position: sticky;
+      top: 0;
+      background: #fff;
+      z-index: 100;
+    }
+
+    .header-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 900;
+      font-size: 24px;
+      letter-spacing: -1px;
+      display: flex;
+      align-items: center;
+    }
+
+    .logo-box {
+      background-color: var(--primary-red);
+      color: #fff;
+      padding: 0 4px;
+      margin-right: 4px;
+    }
+
+    .main-nav {
+      display: flex;
+      gap: 30px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .main-nav a:hover {
+      color: var(--primary-red);
+      border-bottom: 2px solid var(--primary-red);
+    }
+
+    .header-icons {
+      display: flex;
+      gap: 20px;
+      align-items: center;
+    }
+
+    /* --- ヒーローセクション --- */
+    .hero {
+      width: 100%;
+      height: 500px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-content {
+      position: absolute;
+      bottom: 60px;
+      left: 60px;
+      color: #fff;
+    }
+
+    .hero-title {
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .btn-white {
+      background: #fff;
+      color: #000;
+      padding: 15px 40px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: background 0.3s;
+    }
+
+    .btn-white:hover {
+      background: var(--bg-light);
+    }
+
+    /* --- セクション共通 --- */
+    .section-padding {
+      padding: 80px 0;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 40px;
+    }
+
+    /* --- カテゴリーグリッド --- */
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 15px;
+    }
+
+    .category-item img {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+
+    .category-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .category-name {
+      margin-top: 10px;
+      font-weight: 700;
+      font-size: 14px;
+      text-transform: uppercase;
+    }
+
+    /* --- アイテムカード --- */
+    .item-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 30px;
+    }
+
+    .item-card {
+      border: 1px solid var(--border-color);
+    }
+
+    .item-img-wrapper {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+    }
+
+    .item-img-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: var(--primary-red);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+    }
+
+    .item-info {
+      padding: 20px;
+    }
+
+    .item-price {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 15px;
+      border-top: 1px solid var(--border-color);
+      padding-top: 15px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* --- フッター --- */
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 60px 0 20px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      margin-bottom: 60px;
+    }
+
+    .footer-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .footer-links li {
+      margin-bottom: 10px;
+      font-size: 13px;
+      color: var(--text-gray);
+    }
+
+    .copyright {
+      font-size: 10px;
+      color: #aaa;
+      border-top: 1px solid var(--border-color);
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* レスポンシブ */
+    @media (max-width: 768px) {
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .item-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .main-nav { display: none; }
+      .hero-title { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="#">店舗検索</a>
+    <a href="#">お問い合わせ</a>
+    <a href="#">ログイン</a>
+  </div>
+
+  <header>
+    <div class="container header-inner">
+      <div class="logo">
+        <span class="logo-box">CAFE</span> NATIVE
+      </div>
+      
+      <nav class="main-nav">
+        <a href="#">MENU</a>
+        <a href="#">CONCEPT</a>
+        <a href="#">ONLINE STORE</a>
+        <a href="#">ACCESS</a>
+      </nav>
+
+      <div class="header-icons">
+        <i data-lucide="search"></i>
+        <i data-lucide="shopping-bag"></i>
+        <i data-lucide="menu" class="md:hidden"></i>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&q=80&w=2000" alt="Cafe">
+    <div class="hero-content">
+      <p style="font-weight: 700; font-size: 14px; letter-spacing: 2px; margin-bottom: 10px;">SPRING 2024</p>
+      <h2 class="hero-title">心を整える、<br>日常の一杯。</h2>
+      <a href="#" class="btn-white">詳細を見る <i data-lucide="chevron-right"></i></a>
+    </div>
+  </section>
+
+  <!-- Categories -->
+  <section class="container section-padding">
+    <h3 class="section-title">カテゴリーから探す</h3>
+    <div class="category-grid">
+      <div class="category-item">
+        <div style="overflow:hidden">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=800" alt="Coffee">
+        </div>
+        <div class="category-name">Coffee</div>
+      </div>
+      <div class="category-item">
+        <div style="overflow:hidden">
+          <img src="https://images.unsplash.com/photo-1544787210-22bb8406746a?auto=format&fit=crop&q=80&w=800" alt="Tea">
+        </div>
+        <div class="category-name">Tea & Latte</div>
+      </div>
+      <div class="category-item">
+        <div style="overflow:hidden">
+          <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=800" alt="Food">
+        </div>
+        <div class="category-name">Baked Goods</div>
+      </div>
+      <div class="category-item">
+        <div style="overflow:hidden">
+          <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&q=80&w=800" alt="Beans">
+        </div>
+        <div class="category-name">Coffee Beans</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured -->
+  <div style="background-color: var(--bg-light);">
+    <section class="container section-padding">
+      <h3 class="section-title">注目アイテム</h3>
+      <div class="item-grid">
+        <!-- Item -->
+        <div class="item-card bg-white" style="background: #fff;">
+          <div class="item-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&q=80&w=600" alt="Latte">
+            <span class="badge">NEW</span>
+          </div>
+          <div class="item-info">
+            <p style="font-weight: 700;">季節限定：桜ラテ</p>
+            <p style="font-size: 12px; color: var(--text-gray); margin-top: 5px;">春の訪れを感じる、華やかな香りのラテ。</p>
+            <div class="item-price">
+              <span>¥650</span>
+              <i data-lucide="shopping-bag" style="color: #ccc; width: 18px;"></i>
+            </div>
+          </div>
+        </div>
+        <!-- Item -->
+        <div class="item-card bg-white" style="background: #fff;">
+          <div class="item-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1559056199-641a0ac8b55e?auto=format&fit=crop&q=80&w=600" alt="Beans">
+            <span class="badge">TOPIC</span>
+          </div>
+          <div class="item-info">
+            <p style="font-weight: 700;">自家焙煎豆：エチオピア</p>
+            <p style="font-size: 12px; color: var(--text-gray); margin-top: 5px;">フルーティな香りと爽やかな酸味。</p>
+            <div class="item-price">
+              <span>¥1,800</span>
+              <i data-lucide="shopping-bag" style="color: #ccc; width: 18px;"></i>
+            </div>
+          </div>
+        </div>
+        <!-- Item -->
+        <div class="item-card bg-white" style="background: #fff;">
+          <div class="item-img-wrapper">
+            <img src="https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?auto=format&fit=crop&q=80&w=600" alt="Morning">
+            <span class="badge">NEW</span>
+          </div>
+          <div class="item-info">
+            <p style="font-weight: 700;">モーニングセット</p>
+            <p style="font-size: 12px; color: var(--text-gray); margin-top: 5px;">焼きたてクロワッサンとコーヒーのセット。</p>
+            <div class="item-price">
+              <span>¥980</span>
+              <i data-lucide="shopping-bag" style="color: #ccc; width: 18px;"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="logo" style="margin-bottom: 20px;">
+            <span class="logo-box">CAFE</span> NATIVE
+          </div>
+          <div style="display: flex; gap: 15px; color: var(--text-gray);">
+            <i data-lucide="instagram"></i>
+            <i data-lucide="twitter"></i>
+            <i data-lucide="facebook"></i>
+          </div>
+        </div>
+        <div>
+          <h4 class="footer-title">店舗情報</h4>
+          <ul class="footer-links">
+            <li>東京都渋谷区神宮前 1-2-3</li>
+            <li>08:00 - 20:00</li>
+            <li>年中無休</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">サポート</h4>
+          <ul class="footer-links">
+            <li>よくあるご質問</li>
+            <li>お問い合わせ</li>
+            <li>利用規約</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="footer-title">ニュースレター</h4>
+          <p style="font-size: 12px; color: var(--text-gray); margin-bottom: 15px;">最新情報をお届けします。</p>
+          <div style="border-bottom: 1px solid #000; padding-bottom: 5px; display: flex; justify-content: space-between;">
+            <span style="color: #ccc; font-size: 12px;">メールアドレスを入力</span>
+            <i data-lucide="chevron-right" style="width: 16px;"></i>
+          </div>
+        </div>
+      </div>
+      <div class="copyright">
+        <p>© CAFE NATIVE CO., LTD. ALL RIGHTS RESERVED.</p>
+        <p>日本 / 日本語</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // アイコンの初期化
+    lucide.createIcons();
+  </script>
+</body>
+</html>
